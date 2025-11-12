@@ -1,0 +1,10 @@
+from django.urls import path
+from .views import GoogleLogin, UserMe
+from rest_framework_simplejwt.views import TokenRefreshView, TokenBlacklistView
+
+urlpatterns = [
+    path("google/login/", GoogleLogin.as_view(), name="google_login"),
+    path("users/me/", UserMe.as_view(), name="user_detail"),
+    path("token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
+    path("token/blacklist/", TokenBlacklistView.as_view(), name="token_blacklist"),
+]
